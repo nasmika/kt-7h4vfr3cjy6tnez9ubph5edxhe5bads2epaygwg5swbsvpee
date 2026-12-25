@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d3e5f6">
+<title>自宅筋トレ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="list">
+  <div class="top"><h1>種目をえらぶ</h1><a class="tolog" href="#log">記録を見る</a></div>
+  <div class="filters">
+    <h2 id="lvh">強度</h2>
+    <div id="lv" class="seg" role="group" aria-labelledby="lvh"></div>
+    <h2 id="parth">部位</h2>
+    <div id="part" class="chips" role="group" aria-labelledby="parth"></div>
+  </div>
+  <p id="count" role="status"></p>
+  <div id="items"></div>
+  <p class="note">強度は1がしんどい、2がかなりきつい、3が最高難度です。負荷の数値は一般的な目安です。</p>
+</main>
+<main id="detail" hidden></main>
+<main id="log" hidden></main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
