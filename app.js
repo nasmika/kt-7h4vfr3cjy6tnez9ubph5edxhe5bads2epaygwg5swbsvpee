@@ -87,18 +87,29 @@ function drawRec(e,msg=''){
   };
 }
 
+// 筋トレの記録と、ストレッチ・体幹・滑舌の記録を、日付ごとに並べて見せる
+const KINDS=[['all','すべて'],['kin','筋トレ'],['st','ストレッチ'],['co','体幹'],['ka','滑舌']];
+let logKind='all';
 function drawLog(){
-  const days=byDay(readLog());
-  $('#log').innerHTML=`<button class="back">‹ もどる</button><h1 tabindex="-1">記録</h1>${days.length?days.map(([t,v])=>`<section class="panel"><h2>${dayName(t)}</h2><ul class="day">${[...new Set(v.map(x=>x.id))].map(id=>{const e=SHUMOKU.find(y=>y.id===id), g=v.filter(x=>x.id===id);return `<li><a href="#${id}">${e.name}</a><span class="pills">${g.map(x=>`<button data-t="${x.t}" data-id="${id}" aria-label="${x.n}${unit(e)}を消す">${x.n}${unit(e)} ×</button>`).join('')}</span></li>`}).join('')}</ul></section>`).join('')+'<p class="note">数字を押すと、その記録を消せます。記録はこの端末の中だけに残ります。</p>':'<section class="panel"><p>まだ記録がありません。種目を開いて「記録する」を押すと、ここに日付ごとに並びます。</p></section>'}`;
+  const all=[...readLog().map(x=>({...x,k:'kin'})),...Karada.readK()], days=byDay(all.filter(x=>logKind==='all'||x.k===logKind));
+  const kin=v=>[...new Set(v.map(x=>x.id))].map(id=>{const e=SHUMOKU.find(y=>y.id===id), g=v.filter(x=>x.id===id);return `<li><a href="#${id}">${e.name}</a><span class="pills">${g.map(x=>`<button data-t="${x.t}" data-id="${id}" aria-label="${x.n}${unit(e)}を消す">${x.n}${unit(e)} ×</button>`).join('')}</span></li>`}).join('');
+  const other=v=>v.map(x=>`<li><b>${x.n}</b><span class="meta">${KINDS.find(k=>k[0]===x.k)?.[1]||''}</span><span class="pills"><button data-kt="${x.t}" aria-label="${x.n}の記録を消す">${x.v} ×</button></span></li>`).join('');
+  $('#log').innerHTML=`<h1 tabindex="-1">記録</h1><div class="chips" role="group" aria-label="種類">${KINDS.map(([v,t])=>`<button data-k="${v}" aria-pressed="${v===logKind}">${t}</button>`).join('')}</div><div class="gapt">${days.length?days.map(([t,v])=>`<section class="panel"><h2>${dayName(t)}</h2><ul class="day">${kin(v.filter(x=>x.k==='kin'))}${other(v.filter(x=>x.k!=='kin'))}</ul></section>`).join('')+'<p class="note">数字を押すと、その記録を消せます。記録はこの端末の中だけに残ります。</p>':'<section class="panel"><p>まだ記録がありません。トレーニングをすると、ここに日付ごとに並びます。</p></section>'}</div>`;
   $('#log').onclick=ev=>{
-    if(ev.target.closest('.back')){location.hash='';return}
+    const k=ev.target.closest('[data-k]');if(k){logKind=k.dataset.k;drawLog();return}
+    const o=ev.target.closest('[data-kt]');if(o){if(confirm('この記録を消しますか?')&&Karada.delK(+o.dataset.kt))drawLog();return}
     const b=ev.target.closest('[data-t]');if(b&&removeSet(readLog().find(x=>x.t===+b.dataset.t&&x.id===b.dataset.id)))drawLog();
   };
 }
 
 function route(){
+  // 練習中でないのに実行画面のURLを開いたら、最初の画面を出す
+  if(location.hash==='#run'&&!Karada.active())history.replaceState(null,'','#');
   const h=location.hash.slice(1), log=h==='log', e=SHUMOKU.find(x=>x.id===h);
-  const wasList=!$('#list').hidden;
+  const wasList=!$('#list').hidden, kara=Karada.route(h);
+  $('#tabs').hidden=h==='run';
+  document.querySelectorAll('#tabs a').forEach(a=>{const k=a.dataset.k, on=log?k==='log':kara?h.startsWith(k):k==='kin';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(kara){$('#list').hidden=$('#detail').hidden=$('#log').hidden=true;return}
   $('#list').hidden=!!e||log;$('#detail').hidden=!e;$('#log').hidden=!log;
   document.title=log?'記録 | 自宅筋トレ':e?`${e.name} | 自宅筋トレ`:'自宅筋トレ';
   if(log){drawLog();scrollTo(0,0);fromList=true;if(wasList)$('#log h1').focus({preventScroll:true})}
@@ -116,5 +127,4 @@ $('#items').onclick=ev=>{
 };
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 $('.tolog').onclick=()=>{listY=scrollY};
-addEventListener('hashchange',route);
-route();
+// route() は karada.js の最後で動かす

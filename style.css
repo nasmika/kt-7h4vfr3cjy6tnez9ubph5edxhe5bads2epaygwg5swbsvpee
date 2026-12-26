@@ -72,3 +72,55 @@ h3{font-size:15px;margin:18px 0 6px;color:var(--sub)}
 .day a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:#fff}
+/* ---- 下のメニューと、ストレッチ・体幹・滑舌 */
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#run{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);max-width:560px;margin:0 auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line)}
+#tabs a{display:block;min-height:50px;padding:4px 0;text-align:center;font-size:12px;line-height:1.4;color:var(--sub);text-decoration:none}
+#tabs svg{display:block;width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs a[aria-current]{color:var(--blue);font-weight:700}
+#karada h2,#log h2{color:var(--out)}
+#karada>h2{margin:24px 0 8px}
+.zu{display:block}.zu svg{display:block;width:100%;height:84px}.zu.big svg{height:210px}.zu.mid svg{height:130px}
+.zu.big{margin-bottom:12px}
+/* 滑舌の絵は画像。2枚のものは横に並べ、間に「→」を置く */
+.zu.ph{display:flex;align-items:flex-start;justify-content:center;gap:6px}
+.zu.ph .koma{flex:0 1 84px;min-width:0}
+.zu.big.ph .koma{flex-basis:150px}
+.zu.big.ph.one .koma{flex-basis:210px}
+.zu.mid.ph .koma{flex-basis:110px}
+.zu.mid.ph.one .koma{flex-basis:130px}
+.zu.ph img{width:100%;border-radius:10px;background:#fff}
+.zu.ph b{display:block;margin-top:2px;text-align:center;font-size:14px;line-height:1.4;color:var(--sub)}
+.zu.ph i{flex:none;align-self:center;margin-bottom:22px;font-style:normal;font-weight:700;font-size:22px;color:var(--sub)}
+.card.noz{grid-template-columns:1fr}
+.time{display:block;color:var(--blue);font-weight:700;font-size:14px}
+.gapt{margin-top:14px}.t0{margin-top:0!important}.t8{margin-top:10px}
+a.back{text-decoration:none}
+a.main{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.subbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;padding:0 10px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none}
+.main.on{background:var(--red)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{height:10px;border-radius:5px;background:#fff;overflow:hidden;margin:8px 0 12px}.panel .bar{background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.deg{margin:0;font-size:34px;font-weight:700;line-height:1.3}.deg small{font-size:16px;color:var(--sub)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.two label{font-size:14px;color:var(--sub)}
+.two input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:20px;text-align:center;color:var(--ink);background:#fff}
+.dots{margin:0;padding-left:1.3em}
+.sw{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 12px;color:var(--out)}.sw input{width:22px;height:22px;flex:none}
+.yomi{margin:0 0 4px;font-size:20px;font-weight:700;line-height:1.6}.yomi.sm{font-size:17px}.yomi small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.cnt{display:flex;gap:6px;flex-wrap:wrap}.cnt span{min-width:44px;text-align:center;font-size:13px;color:var(--sub)}.cnt b{display:block;font-size:22px;color:var(--ink)}
+.recs{margin:0;padding:0;list-style:none}.recs li{padding:10px 0;border-top:1px solid var(--line)}.recs button{min-height:44px;border:0;background:none;color:var(--sub);text-decoration:underline}
+audio{display:block;width:100%;margin:6px 0}
+.ctr{text-align:center}.sub{margin:4px 0;color:var(--outsub);font-size:14px}
+#run h1{margin:0 0 4px;font-size:22px}#run .c{margin:0}#run .panel{padding:12px}
+.dim{opacity:.6}.ready{margin:0 0 8px;text-align:center;font-weight:700;font-size:20px;color:var(--outlink)}
+.num{margin:4px 0;text-align:center;font-size:72px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.say{margin:6px 0;text-align:center;font-size:28px;font-weight:700;line-height:1.6}.say.sm{font-size:20px}
+.say span{display:inline-block;padding:0 3px;border-radius:6px}.say .on{background:#ffe08a}.say .yet{color:#69737f}
+.vol{position:relative;height:26px;margin:12px 0 4px;border-radius:8px;background:#fff;border:1.5px solid var(--line);overflow:hidden}
+.vol i{display:block;height:100%;width:0;background:#8fb3db}.vol i.ok{background:#2f9e5b}.vol u{position:absolute;top:0;bottom:0;width:3px;background:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nums button{min-height:56px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:700;font-size:18px}
+.fin{padding-top:40px;font-size:30px!important}
+#log .chips{margin-top:4px}
+.hint+.main{margin-top:12px}.panel>p:first-child{margin-top:0}
